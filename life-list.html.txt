@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>人生清单</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+text-align:center;
+}
+
+h1{
+margin-top:20px;
+}
+
+#list{
+max-width:900px;
+margin:auto;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+}
+
+.item{
+padding:8px 14px;
+border:1px solid #ccc;
+border-radius:8px;
+background:white;
+cursor:pointer;
+transition:0.2s;
+}
+
+.item.done{
+background:#6bd66b;
+color:white;
+border-color:#6bd66b;
+}
+
+#addBox{
+margin:20px;
+}
+
+input{
+padding:8px;
+width:200px;
+}
+
+button{
+padding:8px 12px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>人生完成清单</h1>
+
+<div id="addBox">
+<input id="newItem" placeholder="输入新的目标">
+<button onclick="addItem()">添加</button>
+</div>
+
+<div id="list">
+
+<div class="item">谈恋爱</div>
+<div class="item">去海边</div>
+<div class="item">一个人旅行</div>
+<div class="item">买车</div>
+<div class="item">创业</div>
+<div class="item">养宠物</div>
+<div class="item">登山</div>
+<div class="item">看日出</div>
+
+</div>
+
+<script>
+
+const items=document.querySelectorAll(".item")
+
+items.forEach(item=>{
+item.onclick=()=>{
+item.classList.toggle("done")
+}
+})
+
+function addItem(){
+
+let text=document.getElementById("newItem").value
+
+if(text==="") return
+
+let div=document.createElement("div")
+
+div.className="item"
+
+div.innerText=text
+
+div.onclick=function(){
+div.classList.toggle("done")
+}
+
+document.getElementById("list").appendChild(div)
+
+document.getElementById("newItem").value=""
+
+}
+
+</script>
+
+</body>
+</html>
